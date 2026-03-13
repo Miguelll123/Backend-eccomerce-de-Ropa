@@ -114,13 +114,13 @@ const UserController = {
     async logout (req,res) {
       try {
       if(!req.user) {
-        return res.statsu(404).send({msg:"No estas autorizado"});
+        return res.status(404).send({msg:"No estas autorizado"});
       }
-      const token = req.headers.authorization?.replace('Bearer','');
+      const token = req.headers.authorization?.replace('Bearer ', '').trim() || req.headers.authentication;
        if(!token) {
         return res.status(404).send({msg:"Token no proporcionado"})
        }
-      await User.findByIdAndUpdate(req.user._id,{$pull:{tokens:token}},{new:true});
+      await User.findByIdAndUpdate(req.user._id,{$pull:{token:token}},{new:true});
       res.send({msg:"usuario desconectado con exito"});
       } catch(error) {
         console.error(error)
