@@ -4,7 +4,8 @@ const {JWT_SECRET} = require('../config/Keys');
 
 const authentication = async (req, res, next) => {
     try {
-        const token = req.headers.authentication || req.headers.authorization;
+        const rawToken = req.headers.authentication || req.headers.authorization;
+        const token = rawToken?.startsWith('Bearer ') ? rawToken.slice(7).trim() : rawToken;
         
         if (!token) {
             return res.status(401).json({
